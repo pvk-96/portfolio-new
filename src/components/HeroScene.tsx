@@ -1,9 +1,11 @@
- 'use client';
+'use client';
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, TorusKnot, Stars } from '@react-three/drei';
-import { useRef, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { createSeededRandom } from '@/lib/random';
+import { useAllowHeavyMotion } from '@/hooks/use-allow-heavy-motion';
 
 function PointerLight() {
   const lightRef = useRef<THREE.PointLight>(null);
@@ -35,12 +37,13 @@ function InteractiveParticles() {
   const { viewport } = useThree();
 
   const geometry = useMemo(() => {
+    const random = createSeededRandom(11);
     const geo = new THREE.BufferGeometry();
     const pos = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 30;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+      pos[i * 3] = (random() - 0.5) * 30;
+      pos[i * 3 + 1] = (random() - 0.5) * 20;
+      pos[i * 3 + 2] = (random() - 0.5) * 10;
     }
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     return geo;
@@ -50,6 +53,8 @@ function InteractiveParticles() {
     const pos = geometry.attributes.position.array as Float32Array;
     return new Float32Array(pos);
   }, [geometry]);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame((state) => {
     if (!ref.current) return;
@@ -93,62 +98,79 @@ function InteractiveParticles() {
 function ParticleConnections() {
   const ref = useRef<THREE.LineSegments>(null);
   const particleCount = 80;
+  const maxSegments = (particleCount * (particleCount - 1)) / 2;
   const { viewport } = useThree();
 
-  const geometry = useMemo(() => {
-    const geo = new THREE.BufferGeometry();
-    const pos = new Float32Array(particleCount * 3);
+  // Pre-allocate the worst case once: rebuilding a BufferGeometry every frame
+  // was the most expensive part of this scene. The particle positions live in
+  // userData and are only ever mutated through ref.current inside useFrame.
+  const lineGeometry = useMemo(() => {
+    const random = createSeededRandom(29);
+    const points = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 25;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 15;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+      points[i * 3] = (random() - 0.5) * 25;
+      points[i * 3 + 1] = (random() - 0.5) * 15;
+      points[i * 3 + 2] = (random() - 0.5) * 5;
     }
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return geo;
-  }, [particleCount]);
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(new Float32Array(maxSegments * 6), 3)
+    );
+    geometry.setDrawRange(0, 0);
+    geometry.userData = { points };
+    return geometry;
+  }, [maxSegments]);
+
+  useEffect(() => () => lineGeometry.dispose(), [lineGeometry]);
 
   useFrame((state) => {
     if (!ref.current) return;
+    const geometry = ref.current.geometry;
+    const points = geometry.userData.points as Float32Array;
     const mouseX = (state.pointer.x * viewport.width) / 2;
     const mouseY = (state.pointer.y * viewport.height) / 2;
 
-    const pos = ref.current.geometry.attributes.position.array as Float32Array;
-    const connections: number[] = [];
-    const maxDist = 4;
-
     for (let i = 0; i < particleCount; i++) {
       const ix = i * 3;
-      const dx = mouseX - pos[ix];
-      const dy = mouseY - pos[ix + 1];
+      const dx = mouseX - points[ix];
+      const dy = mouseY - points[ix + 1];
       const dist = Math.sqrt(dx * dx + dy * dy);
       const push = Math.max(0, (6 - dist) / 6);
 
-      pos[ix] += dx * push * 0.02;
-      pos[ix + 1] += dy * push * 0.02;
+      points[ix] += dx * push * 0.02;
+      points[ix + 1] += dy * push * 0.02;
+    }
 
+    const vertexArray = geometry.attributes.position.array as Float32Array;
+    const maxDist = 4;
+    let vertex = 0;
+
+    for (let i = 0; i < particleCount; i++) {
+      const ix = i * 3;
       for (let j = i + 1; j < particleCount; j++) {
         const jx = j * 3;
-        const ddx = pos[ix] - pos[jx];
-        const ddy = pos[ix + 1] - pos[jx + 1];
+        const ddx = points[ix] - points[jx];
+        const ddy = points[ix + 1] - points[jx + 1];
         if (Math.sqrt(ddx * ddx + ddy * ddy) < maxDist) {
-          connections.push(pos[ix], pos[ix + 1], pos[ix + 2]);
-          connections.push(pos[jx], pos[jx + 1], pos[jx + 2]);
+          vertexArray[vertex++] = points[ix];
+          vertexArray[vertex++] = points[ix + 1];
+          vertexArray[vertex++] = points[ix + 2];
+          vertexArray[vertex++] = points[jx];
+          vertexArray[vertex++] = points[jx + 1];
+          vertexArray[vertex++] = points[jx + 2];
         }
       }
     }
-    ref.current.geometry.attributes.position.needsUpdate = true;
 
-    const newGeo = new THREE.BufferGeometry();
-    newGeo.setAttribute('position', new THREE.Float32BufferAttribute(connections, 3));
-    ref.current.geometry.dispose();
-    ref.current.geometry = newGeo;
+    geometry.attributes.position.needsUpdate = true;
+    geometry.setDrawRange(0, vertex / 3);
   });
 
-  return (
-    <lineSegments ref={ref} geometry={geometry}>
-      <lineBasicMaterial color="#00c9a7" transparent opacity={0.15} />
-    </lineSegments>
-  );
+  return <lineSegments ref={ref} geometry={lineGeometry}>
+    <lineBasicMaterial color="#00c9a7" transparent opacity={0.15} />
+  </lineSegments>;
 }
 
 function AnimatedMesh() {
@@ -175,10 +197,27 @@ function AnimatedMesh() {
   );
 }
 
+const fallbackStyle = {
+  background:
+    'radial-gradient(circle at 72% 18%, rgba(0,201,167,0.12), transparent 55%), radial-gradient(circle at 12% 82%, rgba(57,255,20,0.05), transparent 50%)',
+};
+
 export default function HeroScene() {
+  const allowHeavyMotion = useAllowHeavyMotion();
+
+  if (!allowHeavyMotion) {
+    return (
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-[-2] pointer-events-none bg-[var(--color-bg)]"
+        style={fallbackStyle}
+      />
+    );
+  }
+
   return (
-    <div className="fixed inset-0 z-[-2] bg-[var(--color-bg)] pointer-events-none">
-      <Canvas camera={{ position: [0, 0, 20], fov: 60 }}>
+    <div className="fixed inset-0 z-[-2] bg-[var(--color-bg)] pointer-events-none" aria-hidden="true">
+      <Canvas camera={{ position: [0, 0, 20], fov: 60 }} dpr={[1, 1.75]}>
         <fog attach="fog" args={['#0e0c0a', 15, 30]} />
         <ambientLight intensity={0.2} />
 

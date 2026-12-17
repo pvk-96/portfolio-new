@@ -15,7 +15,7 @@
   
   --color-text-main: #e8e2d4;
   --color-text-muted: #8a8070;
-  --color-text-dim: #3d3a30;
+  --color-text-dim: #857e70;
   
   --color-border-main: rgba(0,201,167,0.15);
   --color-border-h: rgba(0,201,167,0.55);
@@ -32,12 +32,15 @@
 
 body {
   background: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 78% 8%, rgba(0, 201, 167, 0.07), transparent 55%),
+    radial-gradient(circle at 8% 85%, rgba(57, 255, 20, 0.04), transparent 50%);
+  background-attachment: fixed;
   color: var(--color-text-main);
   font-family: var(--font-body), sans-serif;
   font-weight: 300;
   line-height: 1.7;
   overflow-x: hidden;
-  cursor: none;
 }
 
 ::-webkit-scrollbar { width: 3px; }
@@ -64,9 +67,52 @@ body {
   100% { clip-path: inset(0 0 0 0); transform: translate(0); }
 }
 
+@keyframes typeReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.type-on-hover:hover {
+  animation: typeReveal 0.8s steps(32, end) both;
+}
+
 @keyframes nameReveal {
   from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(20px); }
   to { opacity: 1; clip-path: inset(0 0 0% 0); transform: translateY(0); }
 }
 
 html { scroll-behavior: smooth; }
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-cyan);
+  color: var(--color-bg);
+}
+
+/*
+ * The native cursor is only hidden once the custom cursor has actually
+ * mounted, so a failed script never leaves visitors without a pointer.
+ */
+html.custom-cursor,
+html.custom-cursor body { cursor: none; }
+html.custom-cursor a,
+html.custom-cursor button,
+html.custom-cursor [role="button"] { cursor: none; }
+html.custom-cursor input,
+html.custom-cursor textarea { cursor: text; }
+html.custom-cursor select,
+html.custom-cursor label { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

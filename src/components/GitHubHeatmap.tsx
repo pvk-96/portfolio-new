@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 
 type ContributionDay = {
   date: string;
@@ -46,73 +46,89 @@ function Tooltip({ day, x, y }: { day: ContributionDay | null; x: number; y: num
 
 export default function GitHubHeatmap({ username }: HeatmapProps) {
   const [weeks, setWeeks] = useState<Week[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [tooltip, setTooltip] = useState<{ day: ContributionDay | null; x: number; y: number }>({
     day: null,
     x: 0,
     y: 0,
   });
 
-  const fetchData = useCallback(async () => {
-    try {
-      const query = `
-        query {
-          user(login: "${username}") {
-            contributionsCollection {
-              contributionCalendar {
-                weeks {
-                  contributionDays {
-                    date
-                    contributionCount
-                  }
-                }
-              }
-            }
-          }
-        }
-      `;
+  useEffect(() => {
+    let cancelled = false;
 
-      const res = await fetch('/api/github/heatmap', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
-      });
+    const load = async () => {
+      try {
+        const res = await fetch('/api/github/heatmap', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username }),
+        });
 
-      if (!res.ok) throw new Error('GitHub API failed');
+        if (!res.ok) throw new Error('GitHub API failed');
 
-      const data = await res.json();
-      if (data.error) throw new Error(data.error);
+        const data = await res.json();
+        const weeksData: Week[] =
+          data.data?.user?.contributionsCollection?.contributionCalendar?.weeks || [];
 
-      const weeksData = data.data?.user?.contributionsCollection?.contributionCalendar?.weeks || [];
-      setWeeks(weeksData);
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
+        if (cancelled) return;
+        if (weeksData.length === 0) throw new Error('No contribution data');
+
+        setWeeks(weeksData);
+        setState('ready');
+      } catch {
+        if (!cancelled) setState('error');
+      }
+    };
+
+    load();
+    return () => {
+      cancelled = true;
+    };
   }, [username]);
 
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
-
-  if (loading) {
-    return <div className="font-mono text-[0.7rem] text-[var(--color-text-dim)]">Loading heatmap...</div>;
+  if (state === 'loading') {
+    return (
+      <div className="font-mono text-[0.7rem] text-[var(--color-text-muted)]" role="status">
+        Loading contribution graph...
+      </div>
+    );
   }
 
-  if (error || weeks.length === 0) {
-    return null;
+  if (state === 'error') {
+    return (
+      <div className="font-mono text-[0.7rem] text-[var(--color-text-muted)] leading-relaxed">
+        Contribution graph is unavailable right now.{' '}
+        <a
+          href={`https://github.com/${username}`}
+          target="_blank"
+          rel="noreferrer"
+          className="text-[var(--color-cyan)] no-underline hover:underline hover-target"
+        >
+          View activity on GitHub ↗
+        </a>
+      </div>
+    );
   }
 
+  const total = weeks.reduce(
+    (sum, week) => sum + week.contributionDays.reduce((daySum, day) => daySum + day.contributionCount, 0),
+    0
+  );
   const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="overflow-x-auto"
+      role="img"
+      aria-label={`GitHub contribution graph for ${username}: ${total} contributions in the last year`}
+    >
       <div className="flex gap-[2px]">
-        <div className="flex flex-col gap-[2px] mr-[4px]">
+        <div className="flex flex-col gap-[2px] mr-[4px]" aria-hidden="true">
           {dayLabels.map((day, i) => (
-            <div key={i} className="h-[12px] w-[30px] text-[0.55rem] text-[var(--color-text-dim)] flex items-center">
+            <div
+              key={day}
+              className="h-[12px] w-[30px] text-[0.55rem] text-[var(--color-text-muted)] flex items-center"
+            >
               {(i % 2 === 1 || i === 0) && day}
             </div>
           ))}
@@ -121,13 +137,14 @@ export default function GitHubHeatmap({ username }: HeatmapProps) {
         <div className="flex gap-[2px]">
           {weeks.map((week, wi) => (
             <div key={wi} className="flex flex-col gap-[2px]">
-              {week.contributionDays.map((day: ContributionDay, di: number) => (
+              {week.contributionDays.map((day) => (
                 <div
                   key={day.date}
+                  aria-hidden="true"
                   className="w-[12px] h-[12px] rounded-[2px] cursor-pointer transition-opacity hover:opacity-80"
                   style={{ backgroundColor: getColor(day.contributionCount) }}
-                  onMouseEnter={(e) => {
-                    setTooltip({ day, x: e.clientX, y: e.clientY });
+                  onMouseEnter={(event) => {
+                    setTooltip({ day, x: event.clientX, y: event.clientY });
                   }}
                   onMouseLeave={() => setTooltip({ day: null, x: 0, y: 0 })}
                   title={`${day.date}: ${day.contributionCount} contributions`}

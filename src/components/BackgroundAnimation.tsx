@@ -1,9 +1,11 @@
 'use client';
 
-import { useRef, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import * as THREE from 'three';
+import { createSeededRandom } from '@/lib/random';
+import { useAllowHeavyMotion } from '@/hooks/use-allow-heavy-motion';
 
 function FloatingOrbs() {
   const groupRef = useRef<THREE.Group>(null);
@@ -11,15 +13,16 @@ function FloatingOrbs() {
   const { viewport } = useThree();
 
   const orbs = useMemo(() => {
-    return Array.from({ length: 10 }, (_, i) => ({
+    const random = createSeededRandom(5);
+    return Array.from({ length: 10 }, () => ({
       position: [
-        (Math.random() - 0.5) * 50,
-        (Math.random() - 0.5) * 40,
-        -8 - Math.random() * 15,
+        (random() - 0.5) * 50,
+        (random() - 0.5) * 40,
+        -8 - random() * 15,
       ] as [number, number, number],
-      scale: 3 + Math.random() * 6,
-      speed: 0.05 + Math.random() * 0.15,
-      offset: Math.random() * Math.PI * 2,
+      scale: 3 + random() * 6,
+      speed: 0.05 + random() * 0.15,
+      offset: random() * Math.PI * 2,
     }));
   }, []);
 
@@ -71,18 +74,19 @@ function InteractiveParticles() {
   const geometry = useMemo(() => {
     const geo = new THREE.BufferGeometry();
     const count = 250;
+    const random = createSeededRandom(41);
     const pos = new Float32Array(count * 3);
     const speeds = new Float32Array(count);
 
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 60;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 50;
-      pos[i * 3 + 2] = -5 - Math.random() * 15;
-      speeds[i] = 0.01 + Math.random() * 0.03;
+      pos[i * 3] = (random() - 0.5) * 60;
+      pos[i * 3 + 1] = (random() - 0.5) * 50;
+      pos[i * 3 + 2] = -5 - random() * 15;
+      speeds[i] = 0.01 + random() * 0.03;
     }
 
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    (geo as any).userData = { speeds };
+    geo.userData = { speeds };
     return geo;
   }, []);
 
@@ -90,6 +94,8 @@ function InteractiveParticles() {
     const pos = geometry.attributes.position.array as Float32Array;
     return new Float32Array(pos);
   }, [geometry]);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame((state) => {
     if (!ref.current) return;
@@ -101,7 +107,7 @@ function InteractiveParticles() {
     );
 
     const pos = ref.current.geometry.attributes.position.array as Float32Array;
-    const speeds = (ref.current.geometry as any).userData.speeds;
+    const speeds = ref.current.geometry.userData.speeds as Float32Array;
 
     for (let i = 0; i < 250; i++) {
       const ix = i * 3;
@@ -153,6 +159,8 @@ function GridLines() {
     return geo;
   }, []);
 
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
   useFrame((state) => {
     if (!ref.current) return;
     const mat = ref.current.material as THREE.LineBasicMaterial;
@@ -167,8 +175,12 @@ function GridLines() {
 }
 
 export default function BackgroundAnimation() {
+  const allowHeavyMotion = useAllowHeavyMotion();
+
+  if (!allowHeavyMotion) return null;
+
   return (
-    <div className="fixed inset-0 z-[-3] pointer-events-none">
+    <div className="fixed inset-0 z-[-3] pointer-events-none" aria-hidden="true">
       <Canvas camera={{ position: [0, 0, 15], fov: 60 }} dpr={[1, 1.5]}>
         <fog attach="fog" args={['#0e0c0a', 20, 45]} />
         <GridLines />

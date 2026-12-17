@@ -20,14 +20,14 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to fetch repos' }, { status: reposRes.status })
     }
 
-    const repos = await reposRes.json()
+    const repos = (await reposRes.json()) as { name: string }[]
     const reposCount = repos.length
 
     let totalCommits = 0
     const topRepos = repos.slice(0, 5)
 
     await Promise.all(
-      topRepos.map(async (repo: any) => {
+      topRepos.map(async (repo: { name: string }) => {
         try {
           const commitsRes = await fetch(
             `https://api.github.com/repos/${username}/${repo.name}/commits?per_page=1`,
@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
       repos: reposCount,
       estimatedCommits: totalCommits || reposCount * 15,
     })
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

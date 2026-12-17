@@ -1,12 +1,48 @@
 {
-  "roadmapCsvUrl": "<REPLACE_WITH_ENV>",
-  "hero": {
-    "greeting": "Open for Work // Available for Internships",
-    "name": "Praneeth Varma K",
-    "tagline": "I don't just write code — I engineer ideas into existence.",
-    "photoUrl": "/pfp.jpeg"
+  "meta": {
+    "siteUrl": "https://pvk96.in",
+    "description": "Praneeth Varma Kopperla — Computer Science & Engineering student working across AI, Linux infrastructure and cybersecurity. Internships at Swecha AP, Pantech Solutions, Ediglobe and BSNL."
   },
+  "roadmapCsvUrl": "",
+  "hero": {
+    "greeting": "Open to Work // Full-time & Internships",
+    "name": "Praneeth Varma Kopperla",
+    "tagline": "I don't just write code — I engineer ideas into existence.",
+    "photoUrl": "/pfp.jpg",
+    "location": "Vizianagaram, India",
+    "resumeUpdated": "December 2026"
+  },
+  "education": [
+    {
+      "degree": "B.Tech — Computer Science & Engineering",
+      "institution": "Maharaj Vijayaram Gajapathi Raj College of Engineering",
+      "location": "Vizianagaram",
+      "period": "2022 – Present",
+      "detail": "Seventh semester completed"
+    },
+    {
+      "degree": "Intermediate (12th Grade)",
+      "institution": "Narayana Junior College",
+      "location": "Vizianagaram"
+    },
+    {
+      "degree": "Secondary School (10th Grade)",
+      "institution": "Dr. K K R's Gowtham School",
+      "location": "Anandapuram"
+    }
+  ],
   "experience": [
+    {
+      "role": "AI Intern",
+      "company": "Swecha AP",
+      "period": "May 2026 – Jun 2026",
+      "bullets": [
+        "Completed an internship programme focused on Artificial Intelligence, Generative AI and Prompt Engineering.",
+        "Gained practical exposure to modern AI tools and technologies.",
+        "Worked on interactive web-based simulations with the support of AI technologies.",
+        "Worked on a full-stack project using AI-assisted development."
+      ]
+    },
     {
       "role": "Machine Learning Intern",
       "company": "Pantech Solutions, India",
@@ -34,7 +70,6 @@
       "role": "Networking Intern",
       "company": "BSNL Regional Telecom Training Centre, Hyderabad",
       "period": "Jul 2025 – Aug 2025",
-      "remote": true,
       "bullets": [
         "Assisted in implementing network hardware to optimize capacity and speed.",
         "Participated in training on network architecture and protocols.",
@@ -43,6 +78,67 @@
     }
   ],
   "projects": [
+    {
+      "title": "RAJA",
+      "status": "In Development",
+      "featured": true,
+      "oneliner": "AI-powered college knowledge retrieval system.",
+      "description": "An AI-powered knowledge retrieval system built on information collected from the MVGR College website. Institutional content is indexed into a ChromaDB vector database with Sentence Transformer embeddings, so answers are grounded in college-specific information instead of generic model output.",
+      "tech": [
+        "Python",
+        "ChromaDB",
+        "Sentence Transformers",
+        "RAG",
+        "NLP"
+      ],
+      "link": "https://github.com/pvk-96"
+    },
+    {
+      "title": "Horus CLI",
+      "featured": true,
+      "oneliner": "A portable dev environment you can download and run.",
+      "description": "A shell-based toolkit that spins up a complete tmux development environment from a single download — window layout, tooling and dotfiles included. Designed for getting a working terminal setup on any Linux machine in minutes.",
+      "tech": [
+        "Bash",
+        "Shell Scripting",
+        "tmux",
+        "Linux"
+      ],
+      "link": "https://github.com/pvk-96/Horus-OS"
+    },
+    {
+      "title": "Shell-Python",
+      "featured": true,
+      "oneliner": "A Bash shell simulator written entirely in Python.",
+      "description": "An exploration into shell internals — command parsing, process execution, piping and built-in commands, implemented from scratch to understand how a real shell works under the hood.",
+      "tech": [
+        "Python",
+        "OS",
+        "Systems"
+      ],
+      "link": "https://github.com/pvk-96/shell-python"
+    },
+    {
+      "title": "Linux System Health",
+      "oneliner": "Bash monitoring utility for Linux system metrics.",
+      "description": "Tracks CPU usage, memory consumption, disk utilisation and system uptime using native Linux utilities and /proc, giving a fast health read-out without installing anything.",
+      "tech": [
+        "Bash",
+        "Linux",
+        "/proc"
+      ],
+      "link": "https://github.com/pvk-96/Linux-Sys-Health"
+    },
+    {
+      "title": "Circuit_Chronicles",
+      "oneliner": "A structured knowledge base for electronics concepts.",
+      "description": "A platform for organising and presenting electronics and engineering concepts, with modular content organisation that makes technical material easier to navigate and study.",
+      "tech": [
+        "Web",
+        "Documentation"
+      ],
+      "link": "https://github.com/pvk-96/Circuit_Chronicles"
+    },
     {
       "title": "TaskPilot",
       "oneliner": "CLI to-do manager built for ruthless productivity.",
@@ -66,28 +162,6 @@
       "link": "https://github.com/pvk-96/vaultlocker"
     },
     {
-      "title": "Password Validator",
-      "oneliner": "Intelligent password strength assessor with rule enforcement.",
-      "description": "A Python utility that evaluates password strength based on length, character diversity, and common pattern detection.",
-      "tech": [
-        "Python",
-        "Regex",
-        "Security"
-      ],
-      "link": "https://github.com/pvk-96/Password_Validator"
-    },
-    {
-      "title": "Shell-Python",
-      "oneliner": "A Bash shell simulator written entirely in Python.",
-      "description": "An exploration into shell internals — handles command parsing, execution, piping, and basic built-in commands.",
-      "tech": [
-        "Python",
-        "OS",
-        "Systems"
-      ],
-      "link": "https://github.com/pvk-96/shell-python"
-    },
-    {
       "title": "KeySprint",
       "oneliner": "Real-time typing speed tester — WPM and accuracy.",
       "description": "A Python typing speed test application that measures words per minute and accuracy in real time with multiple test modes.",
@@ -99,47 +173,62 @@
       "link": "https://github.com/pvk-96/keysprint"
     },
     {
-      "title": "Email Automation Bot",
-      "oneliner": "Bulk email sender bot for automated communication.",
-      "description": "An automated email dispatching system handling bulk sending, template rendering, and scheduling.",
+      "title": "Password Validator",
+      "oneliner": "Password strength assessor with rule enforcement.",
+      "description": "A Python utility that evaluates password strength based on length, character diversity, and common pattern detection.",
+      "tech": [
+        "Python",
+        "Regex",
+        "Security"
+      ],
+      "link": "https://github.com/pvk-96/Password_Validator"
+    },
+    {
+      "title": "Email Automation",
+      "oneliner": "Scheduled, templated bulk email dispatching.",
+      "description": "An automated email dispatching system handling bulk sending, template rendering and scheduling over SMTP — built to remove repetitive outbound communication work.",
       "tech": [
         "Python",
         "SMTP",
         "Automation"
       ],
       "link": "https://github.com/pvk-96/Email_Bot_Automation"
-    },
-    {
-      "title": "Horus CLI",
-      "oneliner": "A portable dev-env",
-      "description": ":inmux dev env that can be simply downloaded",
-      "tech": [
-      	"shellscripting",
-      	"bashscripting"
-      	],
-      "link": "https://github.com/pvk-96/Horus-OS"
     }
   ],
   "certifications": [
     {
-      "title": "AWS Academy Graduate",
-      "issuer": "Amazon Web Services",
-      "year": "2025"
+      "title": "Red Hat System Administration I",
+      "issuer": "Red Hat",
+      "detail": "RH124 · RHA v10"
     },
     {
-      "title": "AI Tools Workshop",
-      "issuer": "Be10X",
-      "year": "2025"
+      "title": "Red Hat System Administration II",
+      "issuer": "Red Hat",
+      "detail": "RH134"
     },
     {
-      "title": "Build an AI That Sees Boot Camp",
-      "issuer": "DevTown",
-      "year": "2025"
+      "title": "Android Developer Virtual Internship",
+      "issuer": "EduSkills / Google for Developers",
+      "year": "2026",
+      "detail": "8 weeks · Jun–Aug 2026"
     },
     {
-      "title": "Anthropic Academy Courses",
-      "issuer": "Anthropic",
-      "year": "2025"
+      "title": "Digital Computer Forensics: From Fundamentals to Investigation",
+      "issuer": "EduSkills Academy",
+      "year": "2026",
+      "detail": "8-week internship credential · Nov 2026"
+    },
+    {
+      "title": "AWS Academy Graduate — Data Engineering",
+      "issuer": "AWS Academy",
+      "year": "2026",
+      "detail": "40 hours · Sep 2026"
+    },
+    {
+      "title": "AWS Academy Graduate — Cloud Foundations",
+      "issuer": "AWS Academy",
+      "year": "2025",
+      "detail": "20 hours · Aug 2025"
     }
   ],
   "skills": [
@@ -147,52 +236,65 @@
       "category": "Languages",
       "items": [
         "Python",
+        "Java",
         "C++",
-        "JavaScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "category": "Web Technologies",
+      "items": [
         "HTML",
-        "CSS"
+        "CSS",
+        "React"
       ]
     },
     {
-      "category": "Frameworks & Tools",
-      "items": [
-        "React",
-        "Git",
-        "GitHub",
-        "VS Code",
-        "Linux"
-      ]
-    },
-    {
-      "category": "Domains",
-      "items": [
-        "Machine Learning",
-        "AI",
-        "Web Development",
-        "Automation",
-        "API Integration"
-      ]
-    },
-    {
-      "category": "Networking & Security",
-      "items": [
-        "Network Architecture",
-        "Protocols",
-        "Cybersecurity",
-        "Network Security"
-      ]
-    },
-    {
-      "category": "Operating Systems",
+      "category": "Operating Systems & Scripting",
       "items": [
         "Linux (Arch)",
         "Linux (Ubuntu)",
+        "Bash",
         "Windows"
+      ]
+    },
+    {
+      "category": "Development Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "Docker",
+        "VS Code"
+      ]
+    },
+    {
+      "category": "Artificial Intelligence",
+      "items": [
+        "Machine Learning",
+        "NLP",
+        "Generative AI",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "category": "Cybersecurity",
+      "items": [
+        "Digital Forensics",
+        "Network Security",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "category": "Networking & SysAdmin",
+      "items": [
+        "Network Architecture",
+        "Protocols",
+        "Linux System Administration"
       ]
     }
   ],
   "about": {
-    "bio": "I'm a 3rd year Computer Science & Engineering student at Maharaj Vijayaram Gajapathi Raj College of Engineering, Vizianagaram. My journey in tech is driven by curiosity — I love understanding how things work at a fundamental level, whether it's a shell interpreter, a neural network, or a network packet.\n\nI've had the opportunity to intern remotely across AI, machine learning, and networking domains, each adding a new layer to how I think about problems. I'm passionate about open source, building tools that are actually useful, and continuously pushing my own limits.\n\nWhen I'm not coding, you'll find me tinkering with Linux setups, exploring algorithms, or participating in hackathons.",
+    "bio": "I'm a final-year Computer Science & Engineering student at Maharaj Vijayaram Gajapathi Raj College of Engineering, Vizianagaram, currently completing my seventh semester. My work sits where AI, Linux and security meet — I like understanding systems at a fundamental level, whether that's a shell interpreter, a vector database or a network packet.\n\nI've interned across artificial intelligence, machine learning, networking and generative AI, most recently at Swecha AP. I build tools I actually use: an AI knowledge retrieval system for my college, Linux monitoring utilities, and a portable development environment.\n\nWhen I'm not coding, you'll find me tinkering with Linux setups, studying digital forensics, or organizing hackathons at MVGR.",
     "hackathons": [
       {
         "name": "Sankalp 2025",
@@ -210,20 +312,20 @@
     "resumeUrl": "/Praneeth_Varma_Kopperla_Resume.pdf",
     "stats": [
       {
-        "number": "3",
+        "number": "4",
         "label": "Internships"
       },
       {
-        "number": "6+",
+        "number": "10",
         "label": "Projects"
       },
       {
-        "number": "10+",
-        "label": "Hackathons Attended"
+        "number": "2",
+        "label": "Hackathons Organized"
       },
       {
-        "number": "3rd",
-        "label": "Year CSE"
+        "number": "7th",
+        "label": "Semester CSE"
       },
       {
         "number": "∞",
@@ -232,8 +334,10 @@
     ]
   },
   "contact": {
-    "copy": "Whether you have an internship opportunity, a project idea, or just want to connect — I'm always open to a conversation. Drop me a message and I'll get back to you.",
+    "copy": "Whether you have an internship or full-time opportunity, a project idea, or just want to connect — I'm always open to a conversation. Drop me a message and I'll get back to you.",
     "email": "praneethvarmakopperla@gmail.com",
+    "phone": "+91 91123 45699",
+    "location": "Vizianagaram, India",
     "github": "https://github.com/pvk-96",
     "linkedin": "https://linkedin.com/in/praneeth-varma-kopperla",
     "formspree": "https://formspree.io/f/mlgaqyka"

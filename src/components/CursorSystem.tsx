@@ -2,21 +2,31 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+const INTERACTIVE_SELECTOR =
+  'a, button, [role="button"], input, textarea, select, .hover-target';
+
 export default function CursorSystem() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const outerRef = useRef<HTMLDivElement>(null);
   const trailRefs = useRef<(HTMLDivElement | null)[]>([]);
   const posRef = useRef({ x: 0, y: 0 });
   const outerPosRef = useRef({ x: 0, y: 0 });
+  const [enabled, setEnabled] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
 
   useEffect(() => {
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOnly = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    if (prefersReducedMotion || isTouchOnly) return;
 
     const cursor = cursorRef.current;
     const outer = outerRef.current;
     if (!cursor || !outer) return;
+
+    setEnabled(true);
+    document.documentElement.classList.add('custom-cursor');
 
     let animationId: number;
     const trailPositions: { x: number; y: number }[] = [];
@@ -29,34 +39,32 @@ export default function CursorSystem() {
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
 
-    const checkHover = () => {
-      const hovered = document.querySelector(':hover');
-      const isOverInteractive = hovered && (
-        hovered.tagName === 'A' ||
-        hovered.tagName === 'BUTTON' ||
-        hovered.closest('a') ||
-        hovered.closest('button') ||
-        hovered.classList.contains('hover-target')
-      );
-      setIsHovering(!!isOverInteractive);
+    // Event delegation instead of scanning document.querySelector(':hover')
+    // on every animation frame.
+    const handlePointerOver = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      setIsHovering(Boolean(target?.closest(INTERACTIVE_SELECTOR)));
+    };
+
+    const handlePointerOut = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      const next = (event.relatedTarget as Element | null)?.closest?.(INTERACTIVE_SELECTOR);
+      if (!target?.closest(INTERACTIVE_SELECTOR) || !next) {
+        setIsHovering(Boolean(next));
+      }
     };
 
     const animate = () => {
-      if (!cursor || !outer) return;
-
       const { x, y } = posRef.current;
 
-      // Main cursor - instant follow
       cursor.style.left = x + 'px';
       cursor.style.top = y + 'px';
 
-      // Outer ring - smooth follow with lerp
       outerPosRef.current.x += (x - outerPosRef.current.x) * 0.12;
       outerPosRef.current.y += (y - outerPosRef.current.y) * 0.12;
       outer.style.left = outerPosRef.current.x + 'px';
       outer.style.top = outerPosRef.current.y + 'px';
 
-      // Update trail positions
       trailPositions.unshift({ x, y });
       if (trailPositions.length > TRAIL_LENGTH) trailPositions.pop();
 
@@ -69,27 +77,29 @@ export default function CursorSystem() {
         }
       });
 
-      checkHover();
       animationId = requestAnimationFrame(animate);
     };
 
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mousedown', handleMouseDown);
     document.addEventListener('mouseup', handleMouseUp);
+    document.addEventListener('mouseover', handlePointerOver);
+    document.addEventListener('mouseout', handlePointerOut);
 
     animationId = requestAnimationFrame(animate);
-
-    const observer = new MutationObserver(checkHover);
-    observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener('mouseover', handlePointerOver);
+      document.removeEventListener('mouseout', handlePointerOut);
+      document.documentElement.classList.remove('custom-cursor');
       cancelAnimationFrame(animationId);
-      observer.disconnect();
     };
   }, []);
+
+  if (!enabled) return null;
 
   return (
     <>
@@ -104,12 +114,14 @@ export default function CursorSystem() {
         }
       `}</style>
 
-      {/* Trail dots */}
       {Array.from({ length: 8 }, (_, i) => (
         <div
           key={i}
-          ref={(el) => { trailRefs.current[i] = el; }}
-          className="fixed pointer-events-none z-[99998] w-1 h-1 rounded-full hidden md:block"
+          ref={(el) => {
+            trailRefs.current[i] = el;
+          }}
+          aria-hidden="true"
+          className="fixed pointer-events-none z-[99998] w-1 h-1 rounded-full"
           style={{
             background: isHovering ? 'var(--color-primary-green)' : 'var(--color-cyan)',
             opacity: 0.15 - i * 0.018,
@@ -121,10 +133,10 @@ export default function CursorSystem() {
         />
       ))}
 
-      {/* Outer ring */}
       <div
         ref={outerRef}
-        className="fixed pointer-events-none z-[99997] hidden md:block"
+        aria-hidden="true"
+        className="fixed pointer-events-none z-[99997]"
         style={{
           width: isHovering ? '50px' : '35px',
           height: isHovering ? '50px' : '35px',
@@ -142,16 +154,14 @@ export default function CursorSystem() {
         }}
       />
 
-      {/* Main cursor dot */}
       <div
         ref={cursorRef}
-        className="fixed pointer-events-none z-[99999] hidden md:block"
+        aria-hidden="true"
+        className="fixed pointer-events-none z-[99999]"
         style={{
           width: isClicking ? '14px' : '8px',
           height: isClicking ? '14px' : '8px',
-          background: isHovering
-            ? 'var(--color-primary-green)'
-            : 'var(--color-cyan)',
+          background: isHovering ? 'var(--color-primary-green)' : 'var(--color-cyan)',
           borderRadius: '50%',
           transform: 'translate(-50%, -50%)',
           transition: 'width 0.15s, height 0.15s, background 0.3s',

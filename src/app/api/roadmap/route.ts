@@ -1,77 +1,77 @@
 import { NextResponse } from 'next/server';
 import Papa from 'papaparse';
-import { join } from 'path';
-import { readFileSync } from 'fs';
+import content from '@/data/cms.json';
+import staticRoadmap from '@/data/milestones.json';
 
-// Read CSV URL from cms.json as fallback
-let csvUrlFromConfig = '';
-try {
-  const cmsPath = join(process.cwd(), 'src', 'data', 'cms.json');
-  if (require('fs').existsSync(cmsPath)) {
-    const cmsData = JSON.parse(readFileSync(cmsPath, 'utf-8'));
-    csvUrlFromConfig = cmsData.roadmapCsvUrl || '';
+type Milestone = {
+  id: string;
+  date: string;
+  title: string;
+  category: string;
+  description: string;
+  status: 'completed' | 'in-progress' | 'planned';
+  tags: string[];
+  order: number;
+};
+
+function getCsvUrl(): string {
+  const fromEnv = process.env.ROADMAP_CSV_URL;
+  const fromContent = content.roadmapCsvUrl;
+  const candidate = (fromEnv || fromContent || '').trim();
+
+  if (!/^https?:\/\//i.test(candidate) || candidate.includes('REPLACE_WITH')) {
+    return '';
   }
-} catch (e) {
-  console.log('Could not read CSV URL from cms.json');
+  return candidate;
 }
 
 export async function GET() {
+  const csvUrl = getCsvUrl();
+
+  // No remote source configured: serve the maintained static roadmap.
+  if (!csvUrl) {
+    return NextResponse.json(staticRoadmap);
+  }
+
   try {
-    // Try environment variable first, then fall back to cms.json
-    const csvUrl = process.env.ROADMAP_CSV_URL || csvUrlFromConfig;
-    
-    if (!csvUrl) {
-      console.error('ROADMAP_CSV_URL not configured in .env.local');
-      return NextResponse.json({ milestones: [] }, { status: 500 });
+    const res = await fetch(csvUrl, { redirect: 'follow', cache: 'no-store' });
+    if (!res.ok) throw new Error(`CSV request failed with ${res.status}`);
+
+    const csvText = await res.text();
+    if (csvText.trim().startsWith('<')) {
+      throw new Error('Received HTML instead of CSV');
     }
 
-    console.log('Fetching CSV from:', csvUrl);
-    const res = await fetch(csvUrl, { 
-      redirect: 'follow',
-      cache: 'no-store'
-    });
-    
-    if (!res.ok) {
-      console.error('Failed to fetch CSV:', res.status, res.statusText);
-      throw new Error('Failed to fetch CSV');
-    }
-    
-    const csvText = await res.text();
-    
-    // Check if we got HTML instead of CSV
-    if (csvText.trim().toLowerCase().startsWith('<html') || csvText.trim().startsWith('<')) {
-      console.error('Got HTML instead of CSV');
-      return NextResponse.json({ milestones: [] }, { status: 500 });
-    }
-    
     const parseResult = Papa.parse(csvText, {
       header: true,
       skipEmptyLines: true,
-      transformHeader: (h: string) => h.trim().toLowerCase(),
+      transformHeader: (header: string) => header.trim().toLowerCase(),
     });
-    
-    if (parseResult.errors.length > 0) {
-      console.error('CSV Parse errors:', parseResult.errors);
-    }
-    
-    const milestones = (parseResult.data as any[])
-      .filter((row) => row.id && row.title) // Filter out empty rows
+
+    const milestones: Milestone[] = (parseResult.data as Record<string, string>[])
+      .filter((row) => row.id && row.title)
       .map((row) => ({
         id: String(row.id || ''),
         date: String(row.date || ''),
         title: String(row.title || ''),
         category: String(row.category || ''),
         description: String(row.description || ''),
-        status: String(row.status || 'planned') as 'completed' | 'in-progress' | 'planned',
-        tags: String(row.tags || '').split(',').map((t: string) => t.trim()).filter(Boolean),
+        status: (row.status || 'planned') as Milestone['status'],
+        tags: String(row.tags || '')
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean),
         order: Number(row.order) || 0,
       }))
       .sort((a, b) => a.order - b.order);
-    
-    console.log('Parsed milestones:', milestones.length);
+
+    if (milestones.length === 0) {
+      return NextResponse.json(staticRoadmap);
+    }
+
     return NextResponse.json({ milestones });
   } catch (error) {
-    console.error('Roadmap API Error:', error);
-    return NextResponse.json({ milestones: [] }, { status: 500 });
+    console.error('Roadmap API error, serving static milestones:', error);
+    return NextResponse.json(staticRoadmap);
   }
 }

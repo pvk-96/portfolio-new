@@ -1,38 +1,65 @@
-# Modernized Portfolio - Praneeth Varma K
+# Praneeth Varma Kopperla — Portfolio
 
-Welcome to the Next.js rewrite of your portfolio! This project was seamlessly migrated from a single HTML file into a scalable, modern React architecture utilizing Next.js (App Router), Tailwind CSS v4, Framer Motion, and React Three Fiber.
+Personal portfolio built with Next.js (App Router), Tailwind CSS v4, Framer Motion and React Three Fiber.
 
-## Quick Setup
+## Getting started
 
-To run the project locally:
+```bash
+npm install
+npm run dev
+```
 
-1. **Install Dependencies**
-   ```bash
-   npm install
-   ```
+Open [http://localhost:3000](http://localhost:3000).
 
-2. **Run Development Server**
-   ```bash
-   npm run dev
-   ```
+## Scripts
 
-3. **Visit the Site**
-   Open [http://localhost:3000](http://localhost:3000)
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Development server (webpack) |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Type check |
 
-## Features Included
+## Content
 
-- **Exact Visual Identity**: The font styling (Bebas Neue, DM Sans, Cormorant Garamond, JetBrains Mono), `var(--color-cyan)` themes, and the exact dark premium layout were mapped 1-to-1.
-- **Framer Motion Reveals**: Replaced generic CSS reveals with spring-driven `motion.div` intersections. Elements now enter cohesively.
-- **Upgraded Hero**: The standard 2D canvas infinity curve was reimagined using `@react-three/fiber` as a `<TorusKnot>` infinity mesh layered with interactive pointer lights and dynamic `<Stars />`.
-- **Integrated Full CMS (`/admin`)**: 
-   - A fully replicated Admin UI built locally using React State.
-   - All text logic binds dynamically to a flexible JSON API.
-   - **Default Login**: Username `admin` / Password `admin` (change these in Admin -> Settings).
+All copy lives in `src/data/cms.json` and is typed by `src/types/content.ts`:
 
-## Project Structure
+- `hero` — name, availability line, tagline, location, resume freshness
+- `summary` / `education` — resume summary and academic history
+- `experience` — internships (most recent first)
+- `projects` — `featured: true` projects render as large cards, the rest as a compact list
+- `certifications` — credentials with issuer, year and duration detail
+- `skills` — grouped skill categories
+- `about` — bio, organized hackathons, stats and resume link
+- `contact` — email, phone, location, social links and the Formspree endpoint
 
-- `src/app/page.tsx` — Main global portfolio assembly.
-- `src/app/admin/page.tsx` — Protected CMS Dashboard.
-- `src/components/*` — The core building blocks for each section (Hero, Experience, Projects).
-- `src/data/cms.json` — Acting native database. This handles rapid read/write data mapping without needing external PostgreSQL setups explicitly unless desired later.
-- `src/app/api/content` — Route handlers mediating file saves securely.
+`src/app/page.tsx` imports the JSON directly at build time; there is no runtime self-fetch.
+
+### Roadmap
+
+`src/data/milestones.json` holds the career timeline and is the default data source. `/api/roadmap` will use a remote CSV instead only when a valid URL is provided, and falls back to the static file on any error.
+
+## Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `GITHUB_TOKEN` | Optional | Personal access token for the contribution heatmap. Without it the section shows a link to GitHub instead of a graph. |
+| `ROADMAP_CSV_URL` | Optional | Public CSV URL for roadmap milestones. Leave unset to use `src/data/milestones.json`. |
+
+## Structure
+
+- `src/app/page.tsx` — home page assembly
+- `src/app/roadmap/page.tsx` — career roadmap
+- `src/components/*` — section components
+- `src/data/*` — content and roadmap data
+- `src/types/*` — shared TypeScript models
+- `public/` — resume PDF, profile photo, OpenGraph image
+
+## Accessibility
+
+The custom cursor and the 3D scenes are disabled for visitors who prefer reduced motion, every project and milestone card is keyboard operable, and the site falls back to a static gradient background on small screens.
+
+## Notes
+
+`/admin` is a legacy content editor that reads and writes `src/data/cms.json`. It is not used by the public site and should not be relied on for editing content in production.
