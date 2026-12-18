@@ -49,12 +49,12 @@ export default function ContactSection({ data }: { data: ContactInfo | null }) {
           viewport={{ once: true, margin: '-10%' }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-[0.9rem] text-[var(--color-text-muted)] leading-[1.8] mb-[2rem]">{data.copy}</p>
+          <p className="text-[0.9rem] text-[var(--base-muted)] leading-[1.8] mb-[2rem]">{data.copy}</p>
 
           <div className="flex flex-col gap-[1rem]">
             <a
               href={`mailto:${data.email}`}
-              className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--color-text-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
+              className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--base-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
             >
               <span className="w-[36px] h-[36px] border border-[var(--color-border-main)] rounded-[3px] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:border-[var(--color-cyan)] group-hover:shadow-[0_0_12px_var(--color-cyan-dim)]">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -68,7 +68,7 @@ export default function ContactSection({ data }: { data: ContactInfo | null }) {
             {data.phone && (
               <a
                 href={`tel:${data.phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--color-text-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
+                className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--base-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
               >
                 <span className="w-[36px] h-[36px] border border-[var(--color-border-main)] rounded-[3px] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:border-[var(--color-cyan)] group-hover:shadow-[0_0_12px_var(--color-cyan-dim)]">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -83,7 +83,7 @@ export default function ContactSection({ data }: { data: ContactInfo | null }) {
               href={data.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--color-text-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
+              className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--base-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
             >
               <span className="w-[36px] h-[36px] border border-[var(--color-border-main)] rounded-[3px] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:border-[var(--color-cyan)] group-hover:shadow-[0_0_12px_var(--color-cyan-dim)]">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -97,7 +97,7 @@ export default function ContactSection({ data }: { data: ContactInfo | null }) {
               href={data.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--color-text-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
+              className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--base-muted)] no-underline transition-colors duration-200 hover:text-[var(--color-cyan)] group hover-target"
             >
               <span className="w-[36px] h-[36px] border border-[var(--color-border-main)] rounded-[3px] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:border-[var(--color-cyan)] group-hover:shadow-[0_0_12px_var(--color-cyan-dim)]">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -108,7 +108,7 @@ export default function ContactSection({ data }: { data: ContactInfo | null }) {
             </a>
 
             {data.location && (
-              <p className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--color-text-muted)]">
+              <p className="flex items-center gap-[12px] font-mono text-[0.78rem] text-[var(--base-muted)]">
                 <span className="w-[36px] h-[36px] border border-[var(--color-border-main)] rounded-[3px] flex items-center justify-center flex-shrink-0">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
@@ -196,7 +196,7 @@ export default function ContactSection({ data }: { data: ContactInfo | null }) {
                 </span>
               )}
               {status === 'error' && (
-                <span className="text-red-400">
+                <span className="text-[var(--base-vermilion)]">
                   Something went wrong. Email me directly at {data.email}.
                 </span>
               )}

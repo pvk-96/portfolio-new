@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import SectionLabel from './SectionLabel';
 import type { SkillGroup } from '@/types/content';
+import WindMap from './WindMap';
 
 function SkillTag({ item }: { item: string }) {
   const [text, setText] = useState(item);
@@ -37,8 +38,8 @@ function SkillTag({ item }: { item: string }) {
     <span
       className={`font-mono text-[0.72rem] border rounded-[2px] px-[12px] py-[5px] transition-all duration-200 hover-target select-none ${
         compiled
-          ? 'text-[var(--color-cyan)] bg-[var(--color-cyan-dim)] border-[rgba(0,201,167,0.35)]'
-          : 'text-[var(--color-text-muted)] bg-[var(--color-bg3)] border-[var(--color-border-main)] hover:text-[var(--color-cyan)] hover:bg-[var(--color-cyan-dim)] hover:border-[rgba(0,201,167,0.35)]'
+          ? 'text-[var(--color-cyan)] bg-[var(--color-cyan-dim)] border-[var(--color-border-h)]'
+          : 'text-[var(--color-text-muted)] bg-[var(--color-bg3)] border-[var(--color-border-main)] hover:text-[var(--color-cyan)] hover:bg-[var(--color-cyan-dim)] hover:border-[var(--color-border-h)]'
       }`}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
@@ -51,20 +52,21 @@ function SkillTag({ item }: { item: string }) {
 function SkillCategory({ skill }: { skill: SkillGroup }) {
   return (
     <motion.div
-      className="bg-[var(--color-bg2)] border border-[var(--color-border-main)] rounded-[3px] p-[1.6rem] transition-all duration-300 hover:border-[var(--color-border-h)] hover:shadow-[0_0_28px_rgba(0,201,167,0.07)]"
+      className="wind-card bg-[var(--color-bg2)] border border-[var(--color-border-main)] rounded-[3px] p-[1.6rem] transition-all duration-300 hover:border-[var(--color-border-h)] hover:shadow-[0_0_28px_var(--color-cyan-dim)]"
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.5 }}
     >
-      <p className="font-mono text-[0.68rem] tracking-[0.15em] uppercase text-[var(--color-cyan)] mb-[1.1rem]">
+      <WindMap />
+      <div className="wind-card-content"><p className="font-mono text-[0.68rem] tracking-[0.15em] uppercase text-[var(--color-cyan)] mb-[1.1rem]">
         {skill.category}
       </p>
       <div className="flex flex-wrap gap-[0.5rem]">
         {skill.items.map((item) => (
           <SkillTag key={item} item={item} />
         ))}
-      </div>
+      </div></div>
     </motion.div>
   );
 }

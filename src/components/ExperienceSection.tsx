@@ -1,84 +1,17 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import SectionLabel from './SectionLabel';
 import type { ExperienceItem } from '@/types/content';
 
-function Bullet({ text }: { text: string }) {
-  return (
-    <li className="type-on-hover text-[0.87rem] text-[var(--color-text-main)] pl-[1.2rem] relative before:content-['▸'] before:absolute before:left-0 before:text-[var(--color-cyan)] before:text-[0.7rem] before:top-[0.15rem]">
-      {text}
-    </li>
-  );
-}
-
-function ExperienceCard({ exp }: { exp: ExperienceItem }) {
-  return (
-    <motion.div
-      className="border border-[var(--color-border-main)] rounded-[3px] p-[2rem_2.5rem] bg-[var(--color-bg2)] relative overflow-hidden transition-all duration-300 hover:border-[var(--color-cyan)] group hover-target"
-      style={{ boxShadow: '0 0 20px rgba(0,201,167,0.12), 0 0 40px rgba(0,201,167,0.06)' }}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-10%' }}
-      transition={{ duration: 0.6 }}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute left-[-2.35rem] top-[2.5rem] w-[12px] h-[12px] bg-[var(--color-cyan)] rounded-full border-[3px] border-[var(--color-bg2)] shadow-[0_0_12px_var(--color-cyan-glow)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-0 w-[3px] h-full bg-[var(--color-cyan)] scale-y-0 origin-top transition-transform duration-400 ease-out group-hover:scale-y-100"
-      />
-
-      <div className="flex justify-between items-start flex-wrap gap-[0.5rem] mb-[0.6rem]">
-        <div>
-          <h3 className="font-brutal text-[1.4rem] text-white">{exp.role}</h3>
-          <div className="font-mono text-[0.75rem] text-[var(--color-cyan)] tracking-[0.05em] mb-[0.6rem]">
-            {exp.company}
-          </div>
-        </div>
-        <div className="font-mono text-[0.7rem] text-[var(--color-text-muted)] tracking-[0.05em] whitespace-nowrap">
-          {exp.period}
-        </div>
-      </div>
-
-      {exp.remote && (
-        <span className="inline-flex items-center gap-[5px] font-mono text-[0.6rem] tracking-[0.1em] uppercase text-[var(--color-text-muted)] border border-[var(--color-text-dim)] rounded-full px-[10px] py-[2px] mb-[0.9rem]">
-          <span aria-hidden="true">⬤</span> Remote
-        </span>
-      )}
-
-      <ul className="list-none flex flex-col gap-[0.45rem]">
-        {exp.bullets.map((bullet, i) => (
-          <Bullet key={i} text={bullet} />
-        ))}
-      </ul>
-    </motion.div>
-  );
+function ExperienceEntry({ exp, featured = false }: { exp: ExperienceItem; featured?: boolean }) {
+  return <motion.article className={`editorial-experience-entry ${featured ? 'is-featured' : ''}`} initial={{ opacity: 0, y: 32, scale: .98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: '-12%' }} transition={{ duration: .6, ease: [.16, 1, .3, 1] }}>
+    <div className="editorial-experience-meta">{exp.period && <span>{exp.period}</span>}{exp.remote && <span>Remote</span>}</div>
+    <div className="editorial-experience-content"><p className="editorial-experience-kicker">{featured ? 'Featured placement' : 'Professional experience'}</p><h3>{exp.company}</h3><p className="editorial-experience-role">{exp.role}</p><ul>{exp.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div>
+    <span className="editorial-experience-index" aria-hidden="true">{featured ? '01' : '—'}</span>
+  </motion.article>;
 }
 
 export default function ExperienceSection({ data }: { data: ExperienceItem[] }) {
-  if (!data || data.length === 0) return null;
-
-  return (
-    <section
-      id="experience"
-      className="py-[clamp(4rem,10vh,7rem)] px-[clamp(1.5rem,6vw,6rem)] max-w-[1200px] mx-auto w-full"
-    >
-      <SectionLabel label="Experience" title="Where I've" titleEm="worked" />
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="absolute left-[1.25rem] top-0 bottom-0 w-[2px] bg-[var(--color-cyan)] opacity-80"
-          style={{ boxShadow: '0 0 12px var(--color-cyan), 0 0 24px var(--color-cyan), 0 0 48px var(--color-cyan-glow), 0 0 72px rgba(0,201,167,0.4)' }}
-        />
-        <div className="flex flex-col gap-[1.5rem] pl-[3rem]">
-          {data.map((exp, i) => (
-            <ExperienceCard key={`${exp.company}-${i}`} exp={exp} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  if (!data?.length) return null;
+  return <section id="experience" className="editorial-experience-section"><div className="editorial-section-heading"><p className="base-eyebrow">02 / EXPERIENCE</p><h2>Places where<br /><em>I learned by doing.</em></h2><p>Work across artificial intelligence, machine learning and networking — presented as the organisations and roles that shaped the practice.</p></div><div className="editorial-experience-grid">{data.map((experience, index) => <ExperienceEntry key={`${experience.company}-${experience.role}`} exp={experience} featured={index === 0} />)}</div></section>;
 }

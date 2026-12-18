@@ -149,8 +149,8 @@ export default function CursorSystem() {
           opacity: isHovering ? 0.6 : 0.3,
           animation: isHovering ? 'cursorSpin 4s linear infinite' : 'cursorPulse 2s ease-in-out infinite',
           boxShadow: isHovering
-            ? '0 0 15px rgba(57,255,20,0.2)'
-            : '0 0 10px rgba(0,201,167,0.2)',
+            ? '0 0 15px rgba(182,75,54,0.2)'
+            : '0 0 10px rgba(182,75,54,0.2)',
         }}
       />
 
@@ -166,8 +166,8 @@ export default function CursorSystem() {
           transform: 'translate(-50%, -50%)',
           transition: 'width 0.15s, height 0.15s, background 0.3s',
           boxShadow: isHovering
-            ? '0 0 20px var(--color-primary-green), 0 0 40px rgba(57,255,20,0.3)'
-            : '0 0 15px var(--color-cyan), 0 0 30px rgba(0,201,167,0.3)',
+            ? '0 0 20px var(--color-primary-green), 0 0 40px rgba(182,75,54,0.3)'
+            : '0 0 15px var(--color-cyan), 0 0 30px rgba(182,75,54,0.3)',
         }}
       />
     </>

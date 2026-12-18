@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import SectionLabel from './SectionLabel';
 import type { EducationItem } from '@/types/content';
+import WindMap from './WindMap';
 
 export default function EducationSection({ data }: { data: EducationItem[] }) {
   if (!data || data.length === 0) return null;
@@ -17,12 +18,14 @@ export default function EducationSection({ data }: { data: EducationItem[] }) {
         {data.map((item, index) => (
           <motion.article
             key={item.degree}
-            className="bg-[var(--color-bg2)] border border-[var(--color-border-main)] rounded-[3px] p-[1.5rem] transition-colors duration-300 hover:border-[var(--color-border-h)] hover-target"
+            className="wind-card bg-[var(--color-bg2)] border border-[var(--color-border-main)] rounded-[3px] p-[1.5rem] transition-colors duration-300 hover:border-[var(--color-border-h)] hover-target"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-10%' }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
           >
+            <WindMap />
+            <div className="wind-card-content">
             <p className="font-mono text-[0.62rem] tracking-[0.15em] uppercase text-[var(--color-cyan)] mb-[0.6rem]">
               {item.period || '—'}
             </p>
@@ -38,6 +41,7 @@ export default function EducationSection({ data }: { data: EducationItem[] }) {
                 {item.detail}
               </p>
             )}
+            </div>
           </motion.article>
         ))}
       </div>

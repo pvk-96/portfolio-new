@@ -3,7 +3,6 @@
     "siteUrl": "https://pvk96.in",
     "description": "Praneeth Varma Kopperla — Computer Science & Engineering student working across AI, Linux infrastructure and cybersecurity. Internships at Swecha AP, Pantech Solutions, Ediglobe and BSNL."
   },
-  "roadmapCsvUrl": "",
   "hero": {
     "greeting": "Open to Work // Full-time & Internships",
     "name": "Praneeth Varma Kopperla",
@@ -17,8 +16,8 @@
       "degree": "B.Tech — Computer Science & Engineering",
       "institution": "Maharaj Vijayaram Gajapathi Raj College of Engineering",
       "location": "Vizianagaram",
-      "period": "2022 – Present",
-      "detail": "Seventh semester completed"
+      "period": "2023 – Present",
+      "detail": "Eighth semester"
     },
     {
       "degree": "Intermediate (12th Grade)",
@@ -35,7 +34,7 @@
     {
       "role": "AI Intern",
       "company": "Swecha AP",
-      "period": "May 2026 – Jun 2026",
+      "period": "16 May 2026 – 27 June 2026",
       "bullets": [
         "Completed an internship programme focused on Artificial Intelligence, Generative AI and Prompt Engineering.",
         "Gained practical exposure to modern AI tools and technologies.",
@@ -60,10 +59,20 @@
       "period": "Jul 2025 – Sep 2025",
       "remote": true,
       "bullets": [
-        "Enhanced AI models using machine learning algorithms and data analysis techniques.",
-        "Applied randomized sampling for survey optimization and data collection.",
-        "Improved dataset quality by refining annotation pipelines.",
-        "Evaluated classification algorithms and selected best-performing models."
+        "Contributed to improving AI model performance through applied machine learning and data analysis.",
+        "Supported survey optimization and data collection through randomized sampling methods.",
+        "Strengthened dataset quality by refining the annotation workflow.",
+        "Compared classification algorithms to identify the strongest-performing approach."
+      ]
+    },
+    {
+      "role": "Artificial Intelligence Intern",
+      "company": "SmartEd",
+      "bullets": [
+        "Enhanced AI models through machine learning algorithms and data analysis techniques.",
+        "Applied randomized sampling methods to optimize surveys and improve data collection.",
+        "Improved dataset quality by refining data annotation pipelines.",
+        "Evaluated classification algorithms to identify the best-performing models."
       ]
     },
     {
@@ -78,6 +87,21 @@
     }
   ],
   "projects": [
+    {
+      "title": "Horus OS",
+      "status": "Ongoing",
+      "type": "Solo hobby project",
+      "developmentHistory": "Approximately 2.5 years of development",
+      "role": "Independent project",
+      "featured": true,
+      "oneliner": "An independent operating-system project in long-term development.",
+      "description": "Horus OS is an ongoing solo hobby project developed independently over approximately 2.5 years. Further public project details are intentionally limited here to the verified information available.",
+      "tech": [
+        "Operating Systems",
+        "Linux"
+      ],
+      "link": "https://horus.pvk96.in"
+    },
     {
       "title": "RAJA",
       "status": "In Development",
@@ -199,36 +223,124 @@
     {
       "title": "Red Hat System Administration I",
       "issuer": "Red Hat",
-      "detail": "RH124 · RHA v10"
+      "detail": "RH124 – RHA, Version 10",
+      "category": "Red Hat"
     },
     {
       "title": "Red Hat System Administration II",
       "issuer": "Red Hat",
-      "detail": "RH134"
+      "detail": "RH134",
+      "category": "Red Hat"
     },
     {
       "title": "Android Developer Virtual Internship",
       "issuer": "EduSkills / Google for Developers",
       "year": "2026",
-      "detail": "8 weeks · Jun–Aug 2026"
+      "detail": "8 weeks · Jun–Aug 2026",
+      "category": "Other Credentials"
     },
     {
       "title": "Digital Computer Forensics: From Fundamentals to Investigation",
       "issuer": "EduSkills Academy",
       "year": "2026",
-      "detail": "8-week internship credential · Nov 2026"
+      "detail": "8-week internship credential · Nov 2026",
+      "category": "Other Credentials"
     },
     {
       "title": "AWS Academy Graduate — Data Engineering",
       "issuer": "AWS Academy",
       "year": "2026",
-      "detail": "40 hours · Sep 2026"
+      "detail": "40 hours · Sep 2026",
+      "category": "AWS Academy"
     },
     {
       "title": "AWS Academy Graduate — Cloud Foundations",
       "issuer": "AWS Academy",
       "year": "2025",
-      "detail": "20 hours · Aug 2025"
+      "detail": "20 hours · Aug 2025",
+      "category": "AWS Academy"
+    },
+    {
+      "title": "AWS Academy Graduate – Cloud Security Foundations",
+      "issuer": "AWS Academy",
+      "year": "2026",
+      "detail": "Issued 9 September 2026",
+      "category": "AWS Academy"
+    },
+    {
+      "title": "HTML Essentials",
+      "issuer": "Cisco, in collaboration with JS Institute",
+      "detail": "HTML5 fundamentals, structure, formatting, hyperlinks, multimedia, forms and accessibility. Prepares learners for the WDE Certified Entry-Level Web Developer examination.",
+      "category": "Other Credentials"
+    }
+  ],
+  "learningExperiences": [
+    {
+      "title": "Bootcamps & Workshops",
+      "provider": "Technology and AI learning programmes",
+      "category": "Workshop",
+      "description": "Participated in multiple bootcamps and workshops focused on technology and artificial intelligence."
+    },
+    {
+      "title": "Anthropic Academy",
+      "provider": "Anthropic",
+      "category": "AI / Artificial Intelligence Training",
+      "year": "2025",
+      "achievement": "Completed all 7 courses offered in the Anthropic Academy learning programme.",
+      "status": "Completed",
+      "courseCount": 7
+    },
+    {
+      "title": "Red Hat Academy",
+      "provider": "Red Hat",
+      "category": "Training",
+      "achievement": "System Administration I (RH124) and System Administration II (RH134) courses."
+    },
+    {
+      "title": "EduSkills",
+      "provider": "EduSkills Academy",
+      "category": "Training",
+      "year": "2026",
+      "description": "Completed an 8-week Digital Computer Forensics internship programme in November 2026.",
+      "status": "Completed"
+    },
+    {
+      "title": "CCNA",
+      "provider": "Networking training",
+      "category": "Training",
+      "description": "CCNA learning and training pathway."
+    },
+    {
+      "title": "Google Developer Groups",
+      "provider": "Google Developer Groups",
+      "category": "Community",
+      "description": "A developer community experience centered on learning, collaboration and peer connection."
+    }
+  ],
+  "events": [
+    {
+      "name": "SANKALP 2025",
+      "role": "Organizer",
+      "venue": "MVGR College of Engineering",
+      "dates": "20–21 September 2025",
+      "format": "24-hour hackathon",
+      "status": "Completed"
+    },
+    {
+      "name": "AADHRITA 2026 Hack24",
+      "role": "Organizer",
+      "venue": "MVGR College of Engineering",
+      "dates": "12–13 March 2026",
+      "format": "24-hour hackathon",
+      "status": "Completed"
+    },
+    {
+      "name": "SANKALP 2.0 – 2027",
+      "role": "Organizer",
+      "venue": "MVGR College of Engineering",
+      "dates": "8–9 January 2027",
+      "format": "24-hour offline software hackathon",
+      "status": "Upcoming"
     }
   ],
   "skills": [
@@ -294,21 +406,7 @@
     }
   ],
   "about": {
-    "bio": "I'm a final-year Computer Science & Engineering student at Maharaj Vijayaram Gajapathi Raj College of Engineering, Vizianagaram, currently completing my seventh semester. My work sits where AI, Linux and security meet — I like understanding systems at a fundamental level, whether that's a shell interpreter, a vector database or a network packet.\n\nI've interned across artificial intelligence, machine learning, networking and generative AI, most recently at Swecha AP. I build tools I actually use: an AI knowledge retrieval system for my college, Linux monitoring utilities, and a portable development environment.\n\nWhen I'm not coding, you'll find me tinkering with Linux setups, studying digital forensics, or organizing hackathons at MVGR.",
-    "hackathons": [
-      {
-        "name": "Sankalp 2025",
-        "role": "Organizer",
-        "venue": "MVGR College of Engineering",
-        "year": "2025"
-      },
-      {
-        "name": "AADHRITA 2026 Hack24",
-        "role": "Organizer",
-        "venue": "MVGR College of Engineering",
-        "year": "2026"
-      }
-    ],
+    "bio": "I'm a final-year Computer Science & Engineering student at Maharaj Vijayaram Gajapathi Raj College of Engineering, Vizianagaram, currently completing my eighth semester. My work sits where AI, Linux and security meet — I like understanding systems at a fundamental level, whether that's a shell interpreter, a vector database or a network packet.\n\nI've interned across artificial intelligence, machine learning, networking and generative AI, most recently at Swecha AP. I build tools I actually use: an AI knowledge retrieval system for my college, Linux monitoring utilities, and a portable development environment.\n\nWhen I'm not coding, you'll find me tinkering with Linux setups, studying digital forensics, or organizing hackathons at MVGR.",
     "resumeUrl": "/Praneeth_Varma_Kopperla_Resume.pdf",
     "stats": [
       {
@@ -316,15 +414,15 @@
         "label": "Internships"
       },
       {
-        "number": "10",
+        "number": "10+",
         "label": "Projects"
       },
       {
-        "number": "2",
+        "number": "3",
         "label": "Hackathons Organized"
       },
       {
-        "number": "7th",
+        "number": "8th",
         "label": "Semester CSE"
       },
       {
@@ -341,10 +439,6 @@
     "github": "https://github.com/pvk-96",
     "linkedin": "https://linkedin.com/in/praneeth-varma-kopperla",
     "formspree": "https://formspree.io/f/mlgaqyka"
-  },
-  "credentials": {
-    "username": "admin",
-    "password": "admin"
   },
   "achievements": []
 }

@@ -10,7 +10,7 @@ export interface Hero {
 export interface ExperienceItem {
   role: string;
   company: string;
-  period: string;
+  period?: string;
   remote?: boolean;
   bullets: string[];
 }
@@ -23,6 +23,9 @@ export interface Project {
   link?: string;
   featured?: boolean;
   status?: string;
+  type?: string;
+  developmentHistory?: string;
+  role?: string;
 }
 
 export interface Certification {
@@ -30,6 +33,7 @@ export interface Certification {
   issuer: string;
   year?: string;
   detail?: string;
+  category?: 'Red Hat' | 'AWS Academy' | 'Other Credentials';
 }
 
 export interface SkillGroup {
@@ -42,6 +46,30 @@ export interface Hackathon {
   role: string;
   venue: string;
   year: string;
+}
+
+export interface LearningExperience {
+  title: string;
+  provider: string;
+  category: 'Boot camp' | 'Workshop' | 'Course' | 'Training' | 'Community' | 'AI / Artificial Intelligence Training';
+  year?: string;
+  duration?: string;
+  description?: string;
+  link?: string;
+  achievement?: string;
+  status?: 'Completed';
+  courseCount?: number;
+}
+
+export interface OrganizedEvent {
+  name: string;
+  role: string;
+  venue: string;
+  dates: string;
+  format: string;
+  status: 'Completed' | 'Upcoming';
+  link?: string;
+  image?: string;
 }
 
 export interface Stat {
@@ -74,17 +102,17 @@ export interface SiteMeta {
 
 export interface SiteContent {
   meta?: SiteMeta;
-  roadmapCsvUrl?: string;
   hero: Hero;
   summary?: string;
   education?: EducationItem[];
   experience: ExperienceItem[];
   projects: Project[];
   certifications: Certification[];
+  learningExperiences: LearningExperience[];
+  events: OrganizedEvent[];
   skills: SkillGroup[];
   about?: {
     bio: string;
-    hackathons: Hackathon[];
     resumeUrl: string;
     stats: Stat[];
   };

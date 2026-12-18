@@ -36,23 +36,18 @@ All copy lives in `src/data/cms.json` and is typed by `src/types/content.ts`:
 
 `src/app/page.tsx` imports the JSON directly at build time; there is no runtime self-fetch.
 
-### Roadmap
-
-`src/data/milestones.json` holds the career timeline and is the default data source. `/api/roadmap` will use a remote CSV instead only when a valid URL is provided, and falls back to the static file on any error.
 
 ## Environment variables
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `GITHUB_TOKEN` | Optional | Personal access token for the contribution heatmap. Without it the section shows a link to GitHub instead of a graph. |
-| `ROADMAP_CSV_URL` | Optional | Public CSV URL for roadmap milestones. Leave unset to use `src/data/milestones.json`. |
 
 ## Structure
 
 - `src/app/page.tsx` — home page assembly
-- `src/app/roadmap/page.tsx` — career roadmap
 - `src/components/*` — section components
-- `src/data/*` — content and roadmap data
+- `src/data/*` — content data
 - `src/types/*` — shared TypeScript models
 - `public/` — resume PDF, profile photo, OpenGraph image
 

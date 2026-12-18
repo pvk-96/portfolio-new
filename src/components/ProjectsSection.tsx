@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import SectionLabel from './SectionLabel';
 import type { Project } from '@/types/content';
+import WindMap from './WindMap';
 
 function TechChips({ tech, limit }: { tech: string[]; limit?: number }) {
   const items = limit ? tech.slice(0, limit) : tech;
@@ -12,7 +13,7 @@ function TechChips({ tech, limit }: { tech: string[]; limit?: number }) {
       {items.map((tag) => (
         <span
           key={tag}
-          className="font-mono text-[0.62rem] text-[var(--color-cyan)] bg-[var(--color-cyan-dim)] border border-[rgba(0,201,167,0.2)] rounded-[2px] px-[8px] py-[3px]"
+          className="font-mono text-[0.62rem] text-[var(--color-cyan)] bg-[var(--color-cyan-dim)] border border-[var(--color-border-main)] rounded-[2px] px-[8px] py-[3px]"
         >
           {tag}
         </span>
@@ -47,7 +48,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
   return (
     <motion.div
-      className="fixed inset-0 bg-[#0e0c0a]/90 z-[5000] flex items-center justify-center p-[1.5rem] backdrop-blur-[10px]"
+      className="fixed inset-0 bg-[var(--color-bg)]/90 z-[5000] flex items-center justify-center p-[1.5rem] backdrop-blur-[10px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -57,7 +58,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="bg-[var(--color-bg2)] border border-[var(--color-border-h)] rounded-[4px] p-[2.5rem] max-w-[560px] w-full shadow-[0_0_80px_rgba(0,201,167,0.2)] relative max-h-[90vh] overflow-y-auto"
+        className="bg-[var(--color-bg2)] border border-[var(--color-border-h)] rounded-[4px] p-[2.5rem] max-w-[560px] w-full shadow-[0_0_80px_var(--color-cyan-glow)] relative max-h-[90vh] overflow-y-auto"
         initial={{ scale: 0.95, y: 20 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.95, y: 20 }}
@@ -80,7 +81,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </p>
         )}
 
-        <h3 id="project-modal-title" className="font-brutal text-[2rem] mb-[1.2rem]">
+        <h3 id="project-modal-title" className="inline-block font-brutal text-[clamp(2.8rem,7vw,4.5rem)] leading-[0.82] tracking-[-0.01em] text-[var(--base-vermilion)] border-b-2 border-[var(--base-vermilion)] pb-[0.35rem] mb-[1.6rem]">
           {project.title}
         </h3>
         <p className="text-[0.9rem] text-[var(--color-text-muted)] leading-[1.7] mb-[1.5rem]">
@@ -112,7 +113,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
     <motion.article
-      className="relative group border border-[var(--color-border-main)] rounded-[3px] bg-[var(--color-bg2)] overflow-hidden transition-all duration-300 hover:border-[var(--color-cyan)] hover:-translate-y-[4px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover-target"
+      className={`relative project-card group border border-[var(--color-border-main)] rounded-[3px] bg-[var(--color-bg2)] overflow-hidden transition-all duration-300 hover:border-[var(--color-cyan)] hover:-translate-y-[4px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover-target ${project.title === 'Horus OS' ? 'is-flagship' : ''}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10%' }}
@@ -125,6 +126,7 @@ function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => voi
         className="absolute inset-0 z-0 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-cyan)]"
       />
 
+      <div className="project-wind-layer"><WindMap /></div>
       <div className="relative z-10 pointer-events-none p-[clamp(1.6rem,3vw,2.4rem)]">
         <div className="flex items-start justify-between gap-[1rem] mb-[1rem]">
           <p className="font-mono text-[0.62rem] text-[var(--color-cyan)] tracking-[0.12em] uppercase">
@@ -139,6 +141,7 @@ function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => voi
           {project.title}
         </h3>
         <p className="text-[0.9rem] text-[var(--color-text-main)] mb-[0.9rem]">{project.oneliner}</p>
+        {(project.type || project.developmentHistory || project.role) && <p className="project-facts">{[project.type, project.developmentHistory, project.role].filter(Boolean).join(' · ')}</p>}
         <p className="text-[0.86rem] text-[var(--color-text-muted)] leading-[1.7] mb-[1.5rem]">
           {project.description}
         </p>
@@ -152,7 +155,7 @@ function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => voi
               rel="noreferrer"
               className="pointer-events-auto inline-flex items-center gap-[6px] font-mono text-[0.68rem] tracking-[0.1em] uppercase text-[var(--color-cyan)] no-underline border-b border-transparent hover:border-[var(--color-cyan)] transition-colors"
             >
-              GitHub
+              {project.title === 'Horus OS' ? 'Visit Horus OS' : 'GitHub'}
               <span aria-hidden="true">↗</span>
             </a>
           )}
@@ -165,12 +168,13 @@ function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => voi
 function CompactCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
     <motion.article
-      className="relative group border border-[var(--color-border-main)] rounded-[3px] bg-[var(--color-bg2)] transition-all duration-300 hover:border-[var(--color-border-h)] hover:-translate-y-[2px] hover-target"
+      className="relative project-card group border border-[var(--color-border-main)] rounded-[3px] bg-[var(--color-bg2)] transition-all duration-300 hover:border-[var(--color-border-h)] hover:-translate-y-[2px] hover-target"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.5 }}
     >
+      <div className="project-wind-layer"><WindMap /></div>
       <button
         type="button"
         onClick={onOpen}
@@ -223,7 +227,7 @@ export default function ProjectsSection({ data }: { data: Project[] }) {
 
       {featured.length > 0 && (
         <>
-          <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[var(--color-text-muted)] mb-[1rem]">
+          <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[var(--base-muted)] mb-[1rem]">
             Selected work
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[1.5rem] mb-[3.5rem]">
@@ -236,7 +240,7 @@ export default function ProjectsSection({ data }: { data: Project[] }) {
 
       {rest.length > 0 && (
         <>
-          <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[var(--color-text-muted)] mb-[1rem]">
+          <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[var(--base-muted)] mb-[1rem]">
             More projects
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[1rem]">
